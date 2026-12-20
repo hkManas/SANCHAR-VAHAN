@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SANCHAR-VAHAN — Intercity Bus Reservation Portal</title>
+  <meta name="description" content="Simple, practical Indian intercity bus booking platform. Search routes, check seat layouts, book seats with category reservations, check PNR status, and print e-tickets." />
+  <meta property="og:title" content="SANCHAR-VAHAN — Intercity Bus Reservation Portal" />
+  <meta property="og:description" content="Simple, practical Indian intercity bus booking platform. Search routes, check seat layouts, book seats with category reservations, check PNR status, and print e-tickets." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- Vande Mataram Intro Audio Element -->
+  <audio id="vandeMataramAudio" preload="auto" src="./vande-mataram.mp3"></audio>
+
+  <!-- Ivory Intro & Loading Animation Overlay -->
+  <aside id="introOverlay" class="intro-overlay" role="dialog" aria-modal="true" aria-label="Welcome to SANCHAR-VAHAN">
+    <!-- Flowing Tricolour Ribbon Top Banner -->
+    <div class="tricolour-ribbon ribbon-top" aria-hidden="true">
+      <span class="ribbon-band band-saffron"></span>
+      <span class="ribbon-band band-white"></span>
+      <span class="ribbon-band band-green"></span>
+    </div>
+
+    <div class="intro-container">
+      
+      <!-- Rotating 24-Spoke Wheel (Chakra) -->
+      <div class="chakra-wrapper" aria-hidden="true">
+        <svg class="chakra-svg" viewBox="0 0 100 100" width="84" height="84" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer Rim -->
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#000080" stroke-width="3" />
+          <circle cx="50" cy="50" r="41" fill="none" stroke="#000080" stroke-width="1" />
+          <!-- 24 Spokes (12 Diametric Axis Lines at 15-degree steps) -->
+          <g stroke="#000080" stroke-width="1.6" stroke-linecap="round">
+            <line x1="50" y1="9" x2="50" y2="91" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(15 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(30 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(45 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(60 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(75 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(90 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(105 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(120 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(135 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(150 50 50)" />
+            <line x1="50" y1="9" x2="50" y2="91" transform="rotate(165 50 50)" />
+          </g>
+          <!-- Central Hub -->
+          <circle cx="50" cy="50" r="7.5" fill="#000080" />
+          <circle cx="50" cy="50" r="3.2" fill="#FAF9F6" />
+        </svg>
+      </div>
+
+      <!-- Bilingual Title -->
+      <div class="intro-titles">
+        <h1 class="intro-title-en">SANCHAR-VAHAN</h1>
+        <span class="intro-title-sep" aria-hidden="true">|</span>
+        <h2 class="intro-title-hi">संचार-वाहन</h2>
+      </div>
+      <p class="intro-tagline">राष्ट्रीय अंतर्नगरीय बस आरक्षण प्रणाली</p>
+      <p class="intro-subtag">National Intercity Bus Reservation Platform</p>
+
+      <!-- Animated Highway & Bus Stage -->
+      <div class="highway-stage" aria-hidden="true">
+        <div class="sky-backdrop">
+          <div class="distant-hills"></div>
+        </div>
+        <div class="highway-road">
+          <div class="highway-divider"></div>
+          <div class="highway-lane-line"></div>
+        </div>
+        <!-- Animated Indian Intercity Bus -->
+        <div class="animated-bus">
+          <svg viewBox="0 0 160 70" width="140" height="62" xmlns="http://www.w3.org/2000/svg">
+            <!-- Bus Body Shell -->
+            <path d="M 12 18 Q 12 8, 22 8 L 138 8 Q 152 8, 154 22 L 156 46 Q 156 52, 148 52 L 14 52 Q 10 52, 10 46 Z" fill="#0B1A30" stroke="#162A4A" stroke-width="1.5" />
+            <!-- Tricolour Stripe along Bus Body -->
+            <rect x="12" y="28" width="142" height="2" fill="#FF9933" />
+            <rect x="12" y="30.5" width="142" height="2" fill="#FFFFFF" />
+            <rect x="12" y="33" width="142" height="2" fill="#138808" />
+            <!-- Windshield (Front Right) -->
+            <path d="M 132 12 L 148 12 Q 152 14, 152 24 L 132 24 Z" fill="#60A5FA" opacity="0.85" />
+            <!-- Passenger Windows -->
+            <rect x="18" y="13" width="18" height="11" rx="2" fill="#E2E8F0" opacity="0.9" />
+            <rect x="40" y="13" width="18" height="11" rx="2" fill="#E2E8F0" opacity="0.9" />
+            <rect x="62" y="13" width="18" height="11" rx="2" fill="#E2E8F0" opacity="0.9" />
+            <rect x="84" y="13" width="18" height="11" rx="2" fill="#E2E8F0" opacity="0.9" />
+            <rect x="106" y="13" width="18" height="11" rx="2" fill="#E2E8F0" opacity="0.9" />
+            <!-- Headlights -->
+            <circle cx="155" cy="42" r="3" fill="#FDE047" />
+            <!-- Wheels -->
+            <circle cx="36" cy="52" r="9" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+            <circle cx="36" cy="52" r="4" fill="#94A3B8" />
+            <circle cx="126" cy="52" r="9" fill="#1E293B" stroke="#64748B" stroke-width="2" />
+            <circle cx="126" cy="52" r="4" fill="#94A3B8" />
+            <!-- Brand Micro Text -->
+            <text x="82" y="44" font-size="6" font-weight="bold" fill="#F8FAFC" text-anchor="middle" font-family="sans-serif">SANCHAR-VAHAN</text>
+          </svg>
+          <div class="bus-headlight-beam"></div>
+        </div>
+      </div>
+
+      <!-- Smooth 0–100% Tricolour Progress Bar -->
+      <div class="intro-progress-wrap">
+        <div class="intro-progress-track">
+          <div id="introProgressBar" class="intro-progress-fill" style="width: 0%;"></div>
+        </div>
+        <div class="intro-progress-meta">
+          <span id="introPercentText" class="intro-percent-text">0%</span>
+          <span id="introStatusText" class="intro-status-text">Initializing Route Data & Seat Engine...</span>
+        </div>
+      </div>
+
+      <!-- Audio Fallback / Control & Skip Actions -->
+      <div class="intro-action-buttons">
+        <button type="button" id="startAudioBtn" class="intro-action-btn btn-audio">
+          <span id="audioBtnIcon" aria-hidden="true">🎵</span>
+          <span id="audioBtnLabel">Play Vande Mataram</span>
+        </button>
+        <button type="button" id="skipIntroBtn" class="intro-action-btn btn-skip">
+          Skip to Portal →
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Flowing Tricolour Ribbon Bottom Banner -->
+    <div class="tricolour-ribbon ribbon-bottom" aria-hidden="true">
+      <span class="ribbon-band band-saffron"></span>
+      <span class="ribbon-band band-white"></span>
+      <span class="ribbon-band band-green"></span>
+    </div>
+  </aside>
+
+  <!-- Header Bar -->
+  <header class="site-header">
+    <div class="header-container">
+      
+      <!-- Brand Area -->
+      <a href="#home" class="brand-link" id="brandLogo">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="18" height="15" x="3" y="4" rx="2"></rect>
+            <path d="M3 10h18"></path>
+            <path d="M7 19v2"></path>
+            <path d="M17 19v2"></path>
+            <circle cx="7" cy="15" r="1.5"></circle>
+            <circle cx="17" cy="15" r="1.5"></circle>
+          </svg>
+        </span>
+        <div class="brand-text-block">
+          <span class="brand-name">SANCHAR-VAHAN</span>
+          <span class="brand-tagline">Intercity Bus Booking Portal</span>
+        </div>
+      </a>
+
+      <!-- Primary Navigation -->
+      <nav class="nav-menu" aria-label="Main Navigation">
+        <button type="button" class="nav-btn active" data-view="home" id="navHome">Home</button>
+        <button type="button" class="nav-btn" data-view="search-results" id="navSearch">Search Buses</button>
+        <button type="button" class="nav-btn" data-view="pnr" id="navPnr">PNR Enquiry</button>
+        <button type="button" class="nav-btn" data-view="my-bookings" id="navBookings">
+          My Bookings <span class="bookings-badge hidden" id="bookingsCountBadge">0</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="help" id="navHelp">Help</button>
+      </nav>
+
+      <!-- Utility Actions (Theme Toggle, Replay Intro & Profile) -->
+      <div class="header-utilities">
+        <button type="button" id="replayIntroBtn" class="replay-intro-btn" title="Replay intro animation and Vande Mataram audio" aria-label="Replay intro animation">
+          <span class="replay-icon" aria-hidden="true">↺</span>
+          <span class="replay-text">Replay</span>
+        </button>
+
+        <button type="button" id="themeToggleBtn" class="theme-toggle-btn" aria-label="Toggle dark mode" title="Switch Theme">
+          <span class="theme-icon light-icon" aria-hidden="true">☀️</span>
+          <span class="theme-icon dark-icon" aria-hidden="true">🌙</span>
+          <span class="theme-text" id="themeText">Dark</span>
+        </button>
+
+        <div class="user-profile-zone">
+          <button type="button" id="userProfileBtn" class="user-btn" aria-label="Passenger profile">
+            <span class="user-avatar" aria-hidden="true">👤</span>
+            <span class="user-name" id="userDisplayName">Passenger</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- Platform Disclaimer Banner -->
+  <div class="platform-disclaimer">
+    <div class="container disclaimer-inner">
+      <span class="disclaimer-badge">DEMONSTRATION ONLY</span>
+      <span class="disclaimer-text">
+        SANCHAR-VAHAN is an independent public transport reservation demo. Not affiliated with any government agency, state transport corporation, or live payment gateway.
+      </span>
+    </div>
+  </div>
+
+  <!-- Global Alert Container -->
+  <div class="container alert-container-wrap">
+    <div id="globalAlert" class="site-alert hidden" role="alert" aria-live="polite">
+      <span class="alert-icon" id="globalAlertIcon">ℹ️</span>
+      <span class="alert-msg" id="globalAlertMsg"></span>
+      <button type="button" class="alert-close" id="globalAlertClose" aria-label="Dismiss alert">✕</button>
+    </div>
+  </div>
+
+  <!-- Main Views Container -->
+  <main class="main-body">
+
+    <!-- ======================================================================
+         VIEW 1: HOME VIEW (Search Section & Quick Info)
+         ====================================================================== -->
+    <section id="viewHome" class="app-view active">
+      <div class="container">
+        
+        <!-- Search Hero Card -->
+        <div class="search-hero-card">
+          <div class="search-card-header">
+            <h1 class="search-hero-title">Book Intercity Bus Tickets</h1>
+            <p class="search-hero-subtitle">Reliable, affordable travel across major Indian cities</p>
+          </div>
+
+          <form id="busSearchForm" class="bus-search-form" novalidate>
+            <div class="search-inputs-grid">
+              
+              <!-- Source City -->
+              <div class="form-field">
+                <label for="searchFrom" class="field-label">From (Source)</label>
+                <div class="input-with-icon">
+                  <span class="field-icon" aria-hidden="true">📍</span>
+                  <select id="searchFrom" class="select-control" required>
+                    <option value="" disabled selected>Select Source City</option>
+                    <option value="New Delhi">New Delhi</option>
+                    <option value="Jaipur">Jaipur</option>
+                    <option value="Agra">Agra</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                    <option value="Dehradun">Dehradun</option>
+                    <option value="Lucknow">Lucknow</option>
+                    <option value="Varanasi">Varanasi</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Kolkata">Kolkata</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Swap Button -->
+              <div class="swap-action-col">
+                <button type="button" id="swapCitiesBtn" class="swap-cities-btn" title="Swap cities" aria-label="Swap source and destination cities">
+                  ⇄
+                </button>
+              </div>
+
+              <!-- Destination City -->
+              <div class="form-field">
+                <label for="searchTo" class="field-label">To (Destination)</label>
+                <div class="input-with-icon">
+                  <span class="field-icon" aria-hidden="true">🏁</span>
+                  <select id="searchTo" class="select-control" required>
+                    <option value="" disabled selected>Select Destination</option>
+                    <option value="New Delhi">New Delhi</option>
+                    <option value="Jaipur">Jaipur</option>
+                    <option value="Agra">Agra</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                    <option value="Dehradun">Dehradun</option>
+                    <option value="Lucknow">Lucknow</option>
+                    <option value="Varanasi">Varanasi</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Pune">Pune</option>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Bengaluru">Bengaluru</option>
+                    <option value="Chennai">Chennai</option>
+                    <option value="Hyderabad">Hyderabad</option>
+                    <option value="Kolkata">Kolkata</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Journey Date -->
+              <div class="form-field">
+                <label for="journeyDate" class="field-label">Journey Date</label>
+                <div class="input-with-icon">
+                  <span class="field-icon" aria-hidden="true">📅</span>
+                  <input type="date" id="journeyDate" class="date-control" required />
+                </div>
+              </div>
+
+              <!-- Search Button -->
+              <div class="search-btn-col">
+                <button type="submit" id="btnSearchBuses" class="btn btn-primary btn-search">
+                  Search Buses
+                </button>
+              </div>
+
+            </div>
+
+            <div id="searchValidationMsg" class="form-inline-error hidden"></div>
+          </form>
+
+          <!-- Quick Route Suggestions -->
+          <div class="popular-routes-bar">
+            <span class="popular-title">Frequent Routes:</span>
+            <div class="route-pills" id="popularRoutesContainer">
+              <button type="button" class="route-pill" data-from="New Delhi" data-to="Jaipur">Delhi ⇄ Jaipur</button>
+              <button type="button" class="route-pill" data-from="Mumbai" data-to="Pune">Mumbai ⇄ Pune</button>
+              <button type="button" class="route-pill" data-from="Bengaluru" data-to="Chennai">Bengaluru ⇄ Chennai</button>
+              <button type="button" class="route-pill" data-from="New Delhi" data-to="Lucknow">Delhi ⇄ Lucknow</button>
+              <button type="button" class="route-pill" data-from="Ahmedabad" data-to="Mumbai">Ahmedabad ⇄ Mumbai</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Practical Informational Blocks -->
+        <div class="info-grid">
+          <div class="info-item">
+            <div class="info-num">01</div>
+            <div class="info-body">
+              <h3 class="info-heading">Realistic Bus Seating Layouts</h3>
+              <p class="info-desc">Detailed interactive layouts for both Seater and multi-deck Sleeper buses with real aisles and driver stations.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-num">02</div>
+            <div class="info-body">
+              <h3 class="info-heading">Category Quotas</h3>
+              <p class="info-desc">Designated seats for Ladies, Senior Citizens (60+), and Divyangjan passengers with enforced validation rules.</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-num">03</div>
+            <div class="info-body">
+              <h3 class="info-heading">Instant PNR & E-Ticket</h3>
+              <p class="info-desc">Print-ready confirmed e-tickets, instant PNR lookup, cancellation and automated seat release saved locally.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 2: SEARCH RESULTS VIEW (Bus Listings, Filters & Sorting)
+         ====================================================================== -->
+    <section id="viewSearchResults" class="app-view">
+      <div class="container">
+        
+        <!-- Results Header Banner -->
+        <div class="results-header-card">
+          <div class="results-route-summary">
+            <div class="summary-route">
+              <span id="resultsFrom">New Delhi</span>
+              <span class="summary-arrow" aria-hidden="true">→</span>
+              <span id="resultsTo">Jaipur</span>
+            </div>
+            <div class="summary-meta">
+              <span id="resultsDate">Dec 16, 2026</span>
+              <span class="meta-dot">·</span>
+              <span id="resultsCount">0 Buses Available</span>
+            </div>
+          </div>
+          <button type="button" id="btnModifySearch" class="btn btn-outline btn-sm">
+            Modify Search
+          </button>
+        </div>
+
+        <!-- Layout Split: Filters Sidebar + Bus Cards -->
+        <div class="search-layout">
+          
+          <!-- Filters Sidebar -->
+          <aside class="filters-sidebar" aria-label="Bus search filters">
+            <div class="filters-card">
+              <div class="filters-header">
+                <h2 class="filters-title">Filter Buses</h2>
+                <button type="button" id="btnResetFilters" class="btn-link">Reset All</button>
+              </div>
+
+              <!-- Filter: Bus Types -->
+              <div class="filter-group">
+                <span class="filter-group-title">Bus Type</span>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="bus-type-filter" value="AC Sleeper" checked />
+                  <span>AC Sleeper</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="bus-type-filter" value="AC Seater" checked />
+                  <span>AC Seater</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="bus-type-filter" value="Non-AC Sleeper" checked />
+                  <span>Non-AC Sleeper</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="bus-type-filter" value="Non-AC Seater" checked />
+                  <span>Non-AC Seater</span>
+                </label>
+              </div>
+
+              <!-- Filter: Departure Time Range -->
+              <div class="filter-group">
+                <span class="filter-group-title">Departure Time</span>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="dep-time-filter" value="early" checked />
+                  <span>Early Morning (00:00 - 06:00)</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="dep-time-filter" value="morning" checked />
+                  <span>Morning (06:00 - 12:00)</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="dep-time-filter" value="afternoon" checked />
+                  <span>Afternoon (12:00 - 18:00)</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="dep-time-filter" value="evening" checked />
+                  <span>Night / Evening (18:00 - 24:00)</span>
+                </label>
+              </div>
+
+              <!-- Filter: Arrival Time Range -->
+              <div class="filter-group">
+                <span class="filter-group-title">Arrival Time</span>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="arr-time-filter" value="early" checked />
+                  <span>Before 06:00 AM</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="arr-time-filter" value="day" checked />
+                  <span>06:00 AM - 06:00 PM</span>
+                </label>
+                <label class="filter-checkbox-label">
+                  <input type="checkbox" class="arr-time-filter" value="night" checked />
+                  <span>After 06:00 PM</span>
+                </label>
+              </div>
+
+              <!-- Filter: Max Price -->
+              <div class="filter-group">
+                <div class="filter-slider-header">
+                  <span class="filter-group-title">Max Fare</span>
+                  <span id="priceRangeValue" class="slider-val">₹2,000</span>
+                </div>
+                <input type="range" id="priceRangeSlider" min="300" max="2500" step="50" value="2500" class="range-slider" />
+              </div>
+
+            </div>
+          </aside>
+
+          <!-- Results Main Content -->
+          <div class="results-main">
+            
+            <!-- Sorting Strip -->
+            <div class="sorting-strip">
+              <span class="sort-label">Sort by:</span>
+              <div class="sort-options">
+                <button type="button" class="sort-btn active" data-sort="departure-asc">Departure (Earliest)</button>
+                <button type="button" class="sort-btn" data-sort="departure-desc">Departure (Latest)</button>
+                <button type="button" class="sort-btn" data-sort="price-asc">Fare: Low to High</button>
+                <button type="button" class="sort-btn" data-sort="price-desc">Fare: High to Low</button>
+              </div>
+            </div>
+
+            <!-- Bus Cards Container -->
+            <div id="busListContainer" class="bus-list-container">
+              <!-- Dynamically populated via script.js -->
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 3: SEAT SELECTION & BUS DETAILS VIEW
+         ====================================================================== -->
+    <section id="viewSeatSelection" class="app-view">
+      <div class="container">
+        
+        <!-- Bus Top Info Bar -->
+        <div class="bus-deck-info-card">
+          <div class="deck-top-left">
+            <button type="button" id="btnBackToResults" class="btn btn-outline btn-sm">
+              ← Back to Buses
+            </button>
+            <div class="deck-bus-titles">
+              <h2 id="deckBusOperator" class="deck-bus-name">Operator Name</h2>
+              <span id="deckBusNumber" class="deck-bus-num">SV-DL-1042</span>
+              <span id="deckBusType" class="bus-badge">AC Sleeper</span>
+            </div>
+          </div>
+          <div class="deck-top-right">
+            <div class="deck-schedule">
+              <div class="sched-point">
+                <span id="deckDepTime" class="sched-time">07:00 AM</span>
+                <span id="deckBoarding" class="sched-place">ISBT Gate 1</span>
+              </div>
+              <span class="sched-arrow" aria-hidden="true">→</span>
+              <div class="sched-point">
+                <span id="deckArrTime" class="sched-time">12:30 PM</span>
+                <span id="deckDropping" class="sched-place">Sindhi Camp</span>
+              </div>
+            </div>
+            <div class="deck-price-tag">
+              <span class="fare-sub">Fare per seat</span>
+              <span id="deckBaseFare" class="fare-num">₹650</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Seating & Rules Main Grid -->
+        <div class="seat-selection-grid">
+          
+          <!-- Bus Layout Column -->
+          <div class="seat-layout-card">
+            
+            <div class="layout-card-header">
+              <h3 class="card-title">Select Seats / Berths</h3>
+              <span class="max-seats-note">Max 6 seats per booking</span>
+            </div>
+
+            <!-- Category Quota Guidance Strip -->
+            <div class="quota-rules-notice">
+              <strong>Category Rules:</strong>
+              <span>🌸 Ladies seats require all female passengers.</span>
+              <span>👴 Senior Citizen seats require age 60+.</span>
+              <span>♿ Divyangjan seats require concession declaration.</span>
+            </div>
+
+            <!-- Legend -->
+            <div class="seat-legend-grid">
+              <div class="legend-entry">
+                <span class="swatch swatch-available"></span>
+                <span>Available</span>
+              </div>
+              <div class="legend-entry">
+                <span class="swatch swatch-selected"></span>
+                <span>Selected</span>
+              </div>
+              <div class="legend-entry">
+                <span class="swatch swatch-booked"></span>
+                <span>Booked</span>
+              </div>
+              <div class="legend-entry">
+                <span class="swatch swatch-ladies"></span>
+                <span>Ladies Quota</span>
+              </div>
+              <div class="legend-entry">
+                <span class="swatch swatch-senior"></span>
+                <span>Senior (60+)</span>
+              </div>
+              <div class="legend-entry">
+                <span class="swatch swatch-divyang"></span>
+                <span>Divyangjan (♿)</span>
+              </div>
+            </div>
+
+            <!-- The Real Bus Coach Container -->
+            <div class="bus-frame-chassis">
+              
+              <!-- Front Driver Cabin -->
+              <div class="bus-front-header">
+                <div class="windshield-glass">
+                  <span>FRONT OF BUS</span>
+                </div>
+                <div class="front-cabin-row">
+                  <div class="door-marker">
+                    <span class="door-steps">═</span>
+                    <span>Entrance</span>
+                  </div>
+                  <div class="driver-marker">
+                    <span class="steering-icon" aria-hidden="true">☸</span>
+                    <span>Driver</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Deck Layout Mount (Seater or Lower/Upper Sleeper) -->
+              <div id="deckLayoutMount" class="deck-layout-mount">
+                <!-- Dynamically rendered by script.js -->
+              </div>
+
+              <!-- Rear of Bus -->
+              <div class="bus-rear-footer">
+                <span>REAR OF BUS · EMERGENCY EXIT</span>
+              </div>
+
+            </div>
+
+          </div>
+
+          <!-- Selected Seats & Proceed Sidebar -->
+          <div class="selection-summary-card">
+            <h3 class="card-title">Booking Cart</h3>
+            
+            <div class="selected-seats-box">
+              <span class="cart-label">Selected Seats:</span>
+              <div id="selectedSeatsPills" class="selected-pills-list">
+                <span class="no-selection-msg">No seat selected yet. Click any available seat on the bus diagram.</span>
+              </div>
+            </div>
+
+            <div class="price-breakdown-list">
+              <div class="price-row">
+                <span>Seats Selected</span>
+                <span id="cartSeatsCount">0</span>
+              </div>
+              <div class="price-row">
+                <span>Base Fare</span>
+                <span id="cartBaseFare">₹0</span>
+              </div>
+              <div class="price-row total-row">
+                <span>Total Amount</span>
+                <span id="cartTotalAmount">₹0</span>
+              </div>
+            </div>
+
+            <div class="cart-actions">
+              <button type="button" id="btnProceedToPassengers" class="btn btn-primary btn-block" disabled>
+                Proceed to Passenger Details
+              </button>
+              <button type="button" id="btnClearSeats" class="btn btn-ghost btn-sm btn-block">
+                Clear Selection
+              </button>
+            </div>
+
+            <div class="cart-trust-note">
+              <span>🔒 Direct local reservation. Validated immediately.</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 4: PASSENGER DETAILS FORM VIEW
+         ====================================================================== -->
+    <section id="viewPassengerDetails" class="app-view">
+      <div class="container max-w-container">
+        
+        <div class="section-top-card">
+          <button type="button" id="btnBackToSeats" class="btn btn-outline btn-sm">
+            ← Back to Seat Selection
+          </button>
+          <div class="section-title-wrap">
+            <h2 class="view-main-title">Passenger Details</h2>
+            <p class="view-main-subtitle">Enter accurate identity details for each reserved seat</p>
+          </div>
+        </div>
+
+        <form id="passengerDetailsForm" novalidate>
+          
+          <!-- Dynamic Passenger Forms for each selected seat -->
+          <div id="passengersFormContainer" class="passengers-forms-container">
+            <!-- Dynamically populated via script.js -->
+          </div>
+
+          <div class="form-navigation-actions">
+            <button type="button" id="btnCancelPassengerEntry" class="btn btn-outline">
+              Modify Seats
+            </button>
+            <button type="submit" id="btnProceedToSummary" class="btn btn-primary">
+              Proceed to Booking Summary →
+            </button>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 5: BOOKING SUMMARY VIEW
+         ====================================================================== -->
+    <section id="viewBookingSummary" class="app-view">
+      <div class="container max-w-container">
+        
+        <div class="section-top-card">
+          <button type="button" id="btnBackToPassengers" class="btn btn-outline btn-sm">
+            ← Edit Passenger Details
+          </button>
+          <div class="section-title-wrap">
+            <h2 class="view-main-title">Booking Summary & Review</h2>
+            <p class="view-main-subtitle">Please verify your journey details before confirmation</p>
+          </div>
+        </div>
+
+        <div class="summary-card">
+          
+          <!-- Route & Bus Details -->
+          <div class="summary-section">
+            <h3 class="summary-section-heading">Journey Information</h3>
+            <div class="summary-info-grid">
+              <div class="summary-field">
+                <span class="s-label">Operator</span>
+                <span id="sumOperator" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Bus Number</span>
+                <span id="sumBusNumber" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Bus Type</span>
+                <span id="sumBusType" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Journey Date</span>
+                <span id="sumDate" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Route</span>
+                <span id="sumRoute" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Departure & Boarding</span>
+                <span id="sumDepBoarding" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Arrival & Dropping</span>
+                <span id="sumArrDropping" class="s-val">—</span>
+              </div>
+              <div class="summary-field">
+                <span class="s-label">Duration</span>
+                <span id="sumDuration" class="s-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Passenger Details List -->
+          <div class="summary-section">
+            <h3 class="summary-section-heading">Passenger & Seat Breakdown</h3>
+            <div class="table-responsive">
+              <table class="summary-table">
+                <thead>
+                  <tr>
+                    <th>Seat No.</th>
+                    <th>Passenger Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Category</th>
+                    <th>Contact</th>
+                    <th class="text-right">Fare</th>
+                  </tr>
+                </thead>
+                <tbody id="summaryPassengersTbody">
+                  <!-- Dynamically populated via script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Total Payment Banner -->
+          <div class="summary-section payment-box">
+            <div class="payment-note-left">
+              <span class="payment-demo-badge">DEMO CONFIRMATION</span>
+              <p class="payment-demo-text">
+                This is a demonstration system. No credit card, UPI, or bank account will be charged. Clicking confirm will officially generate your PNR and reserve your seats in browser storage.
+              </p>
+            </div>
+            <div class="payment-amount-right">
+              <span class="total-pay-label">Total Amount Payable</span>
+              <span id="sumTotalAmount" class="total-pay-val">₹0</span>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div class="summary-actions">
+            <button type="button" id="btnSummaryBack" class="btn btn-outline">
+              Make Changes
+            </button>
+            <button type="button" id="btnConfirmBooking" class="btn btn-primary btn-lg">
+              Confirm Booking & Generate Ticket
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 6: CONFIRMED TICKET VIEW (Printable E-Ticket)
+         ====================================================================== -->
+    <section id="viewTicket" class="app-view">
+      <div class="container max-w-container">
+        
+        <div class="ticket-actions-bar no-print">
+          <div class="ticket-status-heading">
+            <span class="success-icon" aria-hidden="true">✅</span>
+            <div>
+              <h2 class="view-main-title">Reservation Confirmed!</h2>
+              <p class="view-main-subtitle">Your e-ticket is ready. You can print or download this receipt.</p>
+            </div>
+          </div>
+          <div class="ticket-action-btns">
+            <button type="button" id="btnPrintTicket" class="btn btn-primary">
+              🖨️ Print / Download Ticket
+            </button>
+            <button type="button" id="btnBookAnother" class="btn btn-outline">
+              Book Another Ticket
+            </button>
+            <button type="button" id="btnGoToMyBookings" class="btn btn-outline">
+              View All Bookings
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable E-Ticket Card -->
+        <article class="e-ticket-card" id="eTicketPrintArea">
+          
+          <!-- E-Ticket Header -->
+          <div class="ticket-header">
+            <div class="ticket-brand">
+              <h1 class="ticket-title">SANCHAR-VAHAN</h1>
+              <p class="ticket-sub">Intercity Passenger Transport Reservation Receipt</p>
+            </div>
+            <div class="ticket-pnr-box">
+              <span class="pnr-title">PNR NUMBER</span>
+              <span id="ticketPnr" class="pnr-code">SV-00000000</span>
+              <span class="ticket-status-badge status-confirmed" id="ticketStatusBadge">CONFIRMED</span>
+            </div>
+          </div>
+
+          <!-- Journey Highlights Bar -->
+          <div class="ticket-meta-grid">
+            <div class="ticket-meta-item">
+              <span class="t-label">Booking Reference</span>
+              <span id="ticketBookingRef" class="t-val">BK-0000</span>
+            </div>
+            <div class="ticket-meta-item">
+              <span class="t-label">Bus Number</span>
+              <span id="ticketBusNum" class="t-val">SV-DL-1042</span>
+            </div>
+            <div class="ticket-meta-item">
+              <span class="t-label">Operator</span>
+              <span id="ticketOperator" class="t-val">Rajdhani Express</span>
+            </div>
+            <div class="ticket-meta-item">
+              <span class="t-label">Bus Type</span>
+              <span id="ticketBusType" class="t-val">AC Sleeper</span>
+            </div>
+          </div>
+
+          <!-- Route & Timings Section -->
+          <div class="ticket-route-block">
+            <div class="t-stop">
+              <span class="stop-time" id="ticketDepTime">07:00 AM</span>
+              <span class="stop-city" id="ticketSource">New Delhi</span>
+              <span class="stop-point" id="ticketBoardingPoint">ISBT Kashmiri Gate</span>
+            </div>
+            <div class="t-journey-path">
+              <span class="path-date" id="ticketJourneyDate">Dec 16, 2026</span>
+              <span class="path-line" aria-hidden="true">──────────────</span>
+              <span class="path-duration" id="ticketDuration">5h 30m</span>
+            </div>
+            <div class="t-stop text-right">
+              <span class="stop-time" id="ticketArrTime">12:30 PM</span>
+              <span class="stop-city" id="ticketDestination">Jaipur</span>
+              <span class="stop-point" id="ticketDroppingPoint">Sindhi Camp Bus Stand</span>
+            </div>
+          </div>
+
+          <!-- Passenger Details Section -->
+          <div class="ticket-passengers-block">
+            <h3 class="ticket-block-title">Passenger & Seat Details</h3>
+            <div class="table-responsive">
+              <table class="ticket-table">
+                <thead>
+                  <tr>
+                    <th>Seat No.</th>
+                    <th>Passenger Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Category</th>
+                    <th>Contact Phone</th>
+                  </tr>
+                </thead>
+                <tbody id="ticketPassengersTbody">
+                  <!-- Dynamically populated via script.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Ticket Footer Details & Verification Strip -->
+          <div class="ticket-footer-grid">
+            <div class="ticket-terms">
+              <span class="terms-title">Important Instructions:</span>
+              <ol class="terms-list">
+                <li>Please report at the boarding point at least 15 minutes prior to scheduled departure.</li>
+                <li>Passengers must carry a valid photo identity proof matching the passenger name.</li>
+                <li>Senior citizen and Divyangjan passengers must carry original eligibility certificates.</li>
+                <li>This is a demonstration system confirmation ticket for mock verification.</li>
+              </ol>
+            </div>
+            <div class="ticket-fare-box">
+              <div class="fare-row">
+                <span>Total Passengers:</span>
+                <span id="ticketPassengerCount">1</span>
+              </div>
+              <div class="fare-row">
+                <span>Total Fare Paid:</span>
+                <span id="ticketTotalFare" class="fare-highlight">₹650</span>
+              </div>
+              <div class="ticket-issued-at">
+                <span>Issued on:</span>
+                <span id="ticketIssuedAt">Dec 15, 2026, 09:15 PM</span>
+              </div>
+            </div>
+          </div>
+
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 7: PNR ENQUIRY VIEW
+         ====================================================================== -->
+    <section id="viewPnr" class="app-view">
+      <div class="container max-w-container">
+        
+        <div class="pnr-search-card">
+          <h2 class="view-main-title">PNR Status Enquiry</h2>
+          <p class="view-main-subtitle">Enter your 10-digit Passenger Name Record (PNR) to check live status</p>
+
+          <form id="pnrSearchForm" class="pnr-input-form" novalidate>
+            <div class="pnr-input-group">
+              <input 
+                type="text" 
+                id="pnrInput" 
+                class="form-control pnr-text-input" 
+                placeholder="Enter PNR Number (e.g. SV-948201)" 
+                maxlength="20"
+                required
+              />
+              <button type="submit" id="btnCheckPnr" class="btn btn-primary">
+                Check Status
+              </button>
+            </div>
+            <div id="pnrErrorMsg" class="form-inline-error hidden"></div>
+          </form>
+        </div>
+
+        <!-- PNR Lookup Result Card -->
+        <div id="pnrResultContainer" class="pnr-result-container hidden">
+          <!-- Dynamically populated via script.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 8: MY BOOKINGS VIEW (Local History & Cancellation)
+         ====================================================================== -->
+    <section id="viewMyBookings" class="app-view">
+      <div class="container">
+        
+        <div class="section-top-card">
+          <div class="section-title-wrap">
+            <h2 class="view-main-title">My Bookings</h2>
+            <p class="view-main-subtitle">All reservations stored on this browser session</p>
+          </div>
+          <button type="button" id="btnBookNewFromMyBookings" class="btn btn-primary btn-sm">
+            + Book New Journey
+          </button>
+        </div>
+
+        <!-- Bookings List -->
+        <div id="myBookingsList" class="my-bookings-list">
+          <!-- Dynamically populated via script.js -->
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         VIEW 9: HELP & FAQ VIEW
+         ====================================================================== -->
+    <section id="viewHelp" class="app-view">
+      <div class="container max-w-container">
+        
+        <div class="help-header-card">
+          <h2 class="view-main-title">Help & Frequently Asked Questions</h2>
+          <p class="view-main-subtitle">Everything you need to know about booking, quotas, and cancellations</p>
+        </div>
+
+        <div class="faq-accordion" id="faqAccordion">
+          
+          <div class="faq-card">
+            <h3 class="faq-question">How do I search and reserve a seat on SANCHAR-VAHAN?</h3>
+            <p class="faq-answer">
+              Enter your source and destination cities, pick your preferred journey date, and click "Search Buses". Browse the available options, click "View Seats", choose your desired seats (up to 6 per booking), enter passenger names, and confirm your reservation.
+            </p>
+          </div>
+
+          <div class="faq-card">
+            <h3 class="faq-question">What are the rules for Ladies, Senior Citizen, and Divyangjan quota seats?</h3>
+            <div class="faq-answer">
+              <ul>
+                <li><strong>Ladies Quota:</strong> Can only be booked when all passengers on the ticket are female.</li>
+                <li><strong>Senior Citizen Quota:</strong> Only applicable for passengers aged 60 years or above.</li>
+                <li><strong>Divyangjan Quota:</strong> Reserved for passengers with physical disabilities and concession certificates upon declaration.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="faq-card">
+            <h3 class="faq-question">How does ticket cancellation work?</h3>
+            <p class="faq-answer">
+              Open the "My Bookings" section or look up your ticket in "PNR Enquiry". If your journey has not departed yet, click "Cancel Booking". Once confirmed, your reservation status updates to Cancelled, your seats are immediately released back to the bus pool for other passengers, and the seat counts refresh instantly.
+            </p>
+          </div>
+
+          <div class="faq-card">
+            <h3 class="faq-question">Does SANCHAR-VAHAN charge real money or connect to real buses?</h3>
+            <p class="faq-answer">
+              No. SANCHAR-VAHAN is a local demonstration application. All data is stored directly in your browser's local storage. No payment gateways or live government transport servers are connected.
+            </p>
+          </div>
+
+          <div class="faq-card">
+            <h3 class="faq-question">Is my booking saved if I refresh or reopen the browser?</h3>
+            <p class="faq-answer">
+              Yes. All bookings, seat availability updates, passenger details, and your chosen theme (Light/Dark mode) are saved automatically in your browser's localStorage.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Cancellation Confirmation Modal -->
+  <div id="cancelConfirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="cancelModalTitle">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="cancelModalTitle" class="modal-title">Confirm Ticket Cancellation</h3>
+          <button type="button" class="modal-close-btn" id="btnCloseCancelModal" aria-label="Close dialog">✕</button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to cancel booking PNR <strong id="cancelModalPnr">—</strong>?</p>
+          <div class="cancel-summary-box">
+            <div><strong>Route:</strong> <span id="cancelModalRoute">—</span></div>
+            <div><strong>Date:</strong> <span id="cancelModalDate">—</span></div>
+            <div><strong>Seats to be released:</strong> <span id="cancelModalSeats">—</span></div>
+          </div>
+          <p class="cancel-warning-note">
+            These seats will immediately become available for other passengers to book. This action cannot be reversed.
+          </p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" id="btnConfirmCancelBooking" class="btn btn-danger">Yes, Cancel Reservation</button>
+          <button type="button" id="btnDismissCancelModal" class="btn btn-outline">Keep Booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Settings Modal -->
+  <div id="profileModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-dialog modal-dialog-sm">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3 id="profileModalTitle" class="modal-title">Passenger Profile</h3>
+          <button type="button" class="modal-close-btn" id="btnCloseProfileModal" aria-label="Close dialog">✕</button>
+        </div>
+        <div class="modal-body">
+          <form id="profileForm" novalidate>
+            <div class="form-group">
+              <label for="profileNameInput" class="form-label">Default Name</label>
+              <input type="text" id="profileNameInput" class="form-control" placeholder="e.g. Ramesh Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="profilePhoneInput" class="form-label">Default Mobile</label>
+              <input type="tel" id="profilePhoneInput" class="form-control" placeholder="e.g. 9876543210" maxlength="10" />
+            </div>
+            <div class="form-group">
+              <label for="profileEmailInput" class="form-label">Default Email</label>
+              <input type="email" id="profileEmailInput" class="form-control" placeholder="e.g. ramesh@example.com" />
+            </div>
+            <p class="profile-tip">Saving these will auto-fill your primary passenger details when booking seats.</p>
+            <div class="modal-footer px-0 pb-0">
+              <button type="submit" class="btn btn-primary">Save Profile</button>
+              <button type="button" id="btnDismissProfileModal" class="btn btn-outline">Cancel</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <span class="footer-brand">SANCHAR-VAHAN</span>
+        <span class="footer-tagline">Intercity Public Transport Reservation Prototype</span>
+      </div>
+      <div class="footer-center">
+        <span>Sample transport data provided strictly for demonstration and technical validation.</span>
+      </div>
+      <div class="footer-right">
+        <span>© 2026 SANCHAR-VAHAN · No External Dependencies</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Core JavaScript -->
+  <script src="./script.js"></script>
+</body>
+</html>

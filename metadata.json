@@ -1,0 +1,6 @@
+{
+  "name": "SANCHAR-VAHAN Bus Reservation Portal",
+  "description": "Indian intercity bus reservation platform featuring route search, multi-deck and seater layouts, quota rules, passenger forms, PNR enquiry, and ticket printing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

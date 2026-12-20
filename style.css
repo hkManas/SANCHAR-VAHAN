@@ -1,0 +1,2646 @@
+/* ==========================================================================
+   SANCHAR-VAHAN — Intercity Bus Reservation Portal
+   Pure Vanilla CSS Architecture (No frameworks, CDNs or external fonts)
+   Color Scheme: Clean White & Deep Navy with Saffron Accents
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Design Tokens & Theme Variables
+   -------------------------------------------------------------------------- */
+:root {
+  /* Canvas & Surfaces (Light Mode) */
+  --color-canvas: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eef2f6;
+  --color-surface-hover: #e2e8f0;
+  
+  --color-border: #cbd5e1;
+  --color-border-subtle: #e2e8f0;
+  --color-border-focus: #0b1a30;
+
+  /* Typography Colors */
+  --color-text-main: #0b1a30;
+  --color-text-secondary: #334155;
+  --color-text-muted: #64748b;
+  --color-text-inverse: #ffffff;
+
+  /* Brand Colors: Deep Navy & Saffron */
+  --color-navy: #0b1a30;
+  --color-navy-dark: #06101f;
+  --color-navy-light: #162a4a;
+  --color-navy-border: #1e3a66;
+
+  --color-saffron: #d9531e;
+  --color-saffron-hover: #be4312;
+  --color-saffron-subtle: #fff3ee;
+  --color-saffron-border: #f8b89d;
+
+  /* Category Quota Swatches */
+  --color-ladies: #db2777;
+  --color-ladies-bg: #fdf2f8;
+  --color-senior: #d97706;
+  --color-senior-bg: #fffbeb;
+  --color-divyang: #2563eb;
+  --color-divyang-bg: #eff6ff;
+
+  /* State & Utility Colors */
+  --color-success: #15803d;
+  --color-success-bg: #f0fdf4;
+  --color-success-border: #bbf7d0;
+
+  --color-danger: #dc2626;
+  --color-danger-bg: #fef2f2;
+  --color-danger-border: #fca5a5;
+
+  /* Seat Component Palette */
+  --seat-avail-bg: #ffffff;
+  --seat-avail-border: #94a3b8;
+  --seat-avail-text: #0b1a30;
+  --seat-avail-hover-border: #d9531e;
+
+  --seat-sel-bg: #d9531e;
+  --seat-sel-border: #0b1a30;
+  --seat-sel-text: #ffffff;
+
+  --seat-book-bg: #e2e8f0;
+  --seat-book-border: #cbd5e1;
+  --seat-book-text: #94a3b8;
+
+  /* System Font Stack */
+  --font-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Border Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-xs: 0 1px 2px 0 rgba(11, 26, 48, 0.05);
+  --shadow-sm: 0 1px 3px 0 rgba(11, 26, 48, 0.08), 0 1px 2px -1px rgba(11, 26, 48, 0.08);
+  --shadow-md: 0 4px 6px -1px rgba(11, 26, 48, 0.08), 0 2px 4px -2px rgba(11, 26, 48, 0.04);
+}
+
+/* --------------------------------------------------------------------------
+   Dark Mode Token Overrides
+   -------------------------------------------------------------------------- */
+[data-theme="dark"], body.dark-theme {
+  --color-canvas: #070d18;
+  --color-surface: #0e1828;
+  --color-surface-subtle: #142236;
+  --color-surface-hover: #1c2e48;
+
+  --color-border: #253956;
+  --color-border-subtle: #1b2b42;
+  --color-border-focus: #e05a10;
+
+  --color-text-main: #f1f5f9;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #94a3b8;
+  --color-text-inverse: #070d18;
+
+  --color-navy: #142236;
+  --color-navy-dark: #0a121e;
+  --color-navy-light: #203657;
+  --color-navy-border: #2e4a73;
+
+  --color-saffron: #e05a10;
+  --color-saffron-hover: #f97316;
+  --color-saffron-subtle: #2b170c;
+  --color-saffron-border: #7c2d12;
+
+  --color-ladies: #f472b6;
+  --color-ladies-bg: #2d1222;
+  --color-senior: #fbbf24;
+  --color-senior-bg: #2e2105;
+  --color-divyang: #60a5fa;
+  --color-divyang-bg: #0f1f3d;
+
+  --color-success: #22c55e;
+  --color-success-bg: #0b2413;
+  --color-success-border: #166534;
+
+  --color-danger: #ef4444;
+  --color-danger-bg: #2e0d0d;
+  --color-danger-border: #991b1b;
+
+  --seat-avail-bg: #142236;
+  --seat-avail-border: #385175;
+  --seat-avail-text: #f1f5f9;
+  --seat-avail-hover-border: #e05a10;
+
+  --seat-sel-bg: #e05a10;
+  --seat-sel-border: #ffffff;
+  --seat-sel-text: #ffffff;
+
+  --seat-book-bg: #1c2738;
+  --seat-book-border: #151e2b;
+  --seat-book-text: #64748b;
+
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   2. Reset & Global Base
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-family: var(--font-system);
+  background-color: var(--color-canvas);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.text-right { text-align: right; }
+.hidden { display: none !important; }
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.max-w-container {
+  max-width: 900px;
+}
+
+/* --------------------------------------------------------------------------
+   3. Header Bar
+   -------------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--color-navy);
+  color: #ffffff;
+  border-bottom: 2px solid var(--color-saffron);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0.625rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.brand-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-saffron);
+}
+
+.brand-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.brand-text-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-name {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.brand-tagline {
+  font-size: 0.6875rem;
+  color: #94a3b8;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+/* Primary Navigation Menu */
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.nav-btn {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  border-radius: var(--radius-sm);
+  transition: background-color 150ms ease, color 150ms ease;
+  position: relative;
+}
+
+.nav-btn:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.nav-btn.active {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.15);
+  border-bottom: 2px solid var(--color-saffron);
+}
+
+.bookings-badge {
+  display: inline-block;
+  padding: 0.1rem 0.35rem;
+  font-size: 0.6875rem;
+  background-color: var(--color-saffron);
+  color: #ffffff;
+  border-radius: var(--radius-full);
+  margin-left: 0.25rem;
+  line-height: 1;
+}
+
+/* Header Utilities (Theme Toggle & Profile) */
+.header-utilities {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+}
+
+.theme-toggle-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+[data-theme="dark"] .light-icon { display: inline-block; }
+[data-theme="dark"] .dark-icon { display: none; }
+:root:not([data-theme="dark"]) .light-icon { display: none; }
+:root:not([data-theme="dark"]) .dark-icon { display: inline-block; }
+
+.user-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.user-btn:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* --------------------------------------------------------------------------
+   4. Platform Disclaimer Bar
+   -------------------------------------------------------------------------- */
+.platform-disclaimer {
+  background-color: var(--color-surface-subtle);
+  border-bottom: 1px solid var(--color-border);
+  padding: 0.375rem 0;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.disclaimer-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.disclaimer-badge {
+  font-size: 0.625rem;
+  font-weight: 700;
+  background-color: var(--color-border);
+  color: var(--color-text-main);
+  padding: 0.125rem 0.375rem;
+  border-radius: 2px;
+  letter-spacing: 0.03em;
+  flex-shrink: 0;
+}
+
+/* Alert Notification Strip */
+.alert-container-wrap {
+  margin-top: 0.75rem;
+}
+
+.site-alert {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+}
+
+.site-alert.alert-error {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-color: var(--color-danger-border);
+}
+
+.site-alert.alert-success {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-color: var(--color-success-border);
+}
+
+.site-alert.alert-info {
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-main);
+  border-color: var(--color-border);
+}
+
+.alert-msg { flex: 1; }
+.alert-close { font-size: 1rem; color: inherit; padding: 0.25rem; }
+
+/* --------------------------------------------------------------------------
+   5. Main View Router Layout
+   -------------------------------------------------------------------------- */
+.main-body {
+  flex: 1;
+  padding: 1.25rem 0 2.5rem;
+}
+
+.app-view {
+  display: none;
+}
+
+.app-view.active {
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   6. View 1: Home View & Bus Search Card
+   -------------------------------------------------------------------------- */
+.search-hero-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.75rem 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.search-card-header {
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.search-hero-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  letter-spacing: -0.01em;
+}
+
+.search-hero-subtitle {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+}
+
+.search-inputs-grid {
+  display: grid;
+  grid-template-columns: 1fr 44px 1fr 1fr auto;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.field-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 0.625rem;
+  font-size: 0.875rem;
+  pointer-events: none;
+}
+
+.select-control, .date-control, .form-control {
+  width: 100%;
+  padding: 0.625rem 0.75rem 0.625rem 2rem;
+  font-size: 0.875rem;
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-main);
+}
+
+.select-control:focus, .date-control:focus, .form-control:focus {
+  outline: none;
+  border-color: var(--color-border-focus);
+}
+
+.swap-action-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+}
+
+.swap-cities-btn {
+  width: 38px;
+  height: 38px;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.125rem;
+  font-weight: bold;
+  color: var(--color-text-main);
+  transition: transform 150ms ease, background-color 150ms ease;
+}
+
+.swap-cities-btn:hover {
+  background-color: var(--color-surface-hover);
+  transform: rotate(180deg);
+}
+
+.search-btn-col {
+  height: 42px;
+}
+
+.btn-search {
+  height: 100%;
+  padding: 0 1.5rem;
+}
+
+.form-inline-error {
+  margin-top: 0.75rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+  border-radius: var(--radius-sm);
+}
+
+/* Frequent Routes Bar */
+.popular-routes-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-subtle);
+  flex-wrap: wrap;
+}
+
+.popular-title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.route-pills {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.route-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-full);
+  color: var(--color-text-main);
+  transition: all 150ms ease;
+}
+
+.route-pill:hover {
+  border-color: var(--color-saffron);
+  color: var(--color-saffron);
+}
+
+/* Informational Grid */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.info-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.info-num {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-saffron);
+  line-height: 1;
+}
+
+.info-heading {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+  margin-bottom: 0.25rem;
+}
+
+.info-desc {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+/* --------------------------------------------------------------------------
+   7. Common Button Component Styles
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.625rem 1.25rem;
+  border-radius: var(--radius-sm);
+  transition: all 150ms ease;
+  white-space: nowrap;
+  border: 1.5px solid transparent;
+}
+
+.btn-primary {
+  background-color: var(--color-saffron);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--color-saffron-hover);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-outline {
+  background-color: transparent;
+  border-color: var(--color-border);
+  color: var(--color-text-main);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-surface-hover);
+  border-color: var(--color-text-muted);
+}
+
+.btn-danger {
+  background-color: var(--color-danger);
+  color: #ffffff;
+}
+
+.btn-danger:hover {
+  opacity: 0.9;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-muted);
+}
+
+.btn-ghost:hover {
+  background-color: var(--color-surface-hover);
+  color: var(--color-text-main);
+}
+
+.btn-link {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-saffron);
+  text-decoration: underline;
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.8125rem;
+}
+
+.btn-lg {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   8. View 2: Search Results, Filters & Bus Cards
+   -------------------------------------------------------------------------- */
+.results-header-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.results-route-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.summary-route {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.summary-arrow {
+  color: var(--color-saffron);
+  margin: 0 0.375rem;
+}
+
+.summary-meta {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.meta-dot { margin: 0 0.375rem; }
+
+.search-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+/* Filters Sidebar */
+.filters-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 1rem;
+}
+
+.filters-title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-text-main);
+}
+
+.filter-group {
+  margin-bottom: 1.25rem;
+}
+
+.filter-group-title {
+  display: block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.filter-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--color-text-main);
+  padding: 0.25rem 0;
+  cursor: pointer;
+}
+
+.filter-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.slider-val {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-saffron);
+}
+
+.range-slider {
+  width: 100%;
+  accent-color: var(--color-saffron);
+  margin-top: 0.5rem;
+}
+
+/* Sorting Strip */
+.sorting-strip {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.sort-label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.sort-options {
+  display: flex;
+  gap: 0.375rem;
+  flex-wrap: wrap;
+}
+
+.sort-btn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.3125rem 0.625rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface-subtle);
+  color: var(--color-text-secondary);
+  border: 1px solid var(--color-border);
+}
+
+.sort-btn.active {
+  background-color: var(--color-navy);
+  color: #ffffff;
+  border-color: var(--color-navy);
+}
+
+/* Bus Cards List */
+.bus-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.bus-card {
+  background-color: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: 1.4fr 1.6fr 1fr;
+  gap: 1.25rem;
+  align-items: center;
+  box-shadow: var(--shadow-xs);
+  transition: border-color 150ms ease;
+}
+
+.bus-card:hover {
+  border-color: var(--color-saffron);
+}
+
+.bus-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.bus-operator-name {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.bus-id-type {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bus-num-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  padding: 0.125rem 0.375rem;
+  border-radius: 2px;
+  color: var(--color-text-secondary);
+}
+
+.bus-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-navy-light);
+  background-color: var(--color-surface-subtle);
+  padding: 0.125rem 0.375rem;
+  border-radius: 2px;
+  border: 1px solid var(--color-border);
+}
+
+[data-theme="dark"] .bus-badge {
+  color: #93c5fd;
+}
+
+/* Schedule Column */
+.bus-sched-col {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sched-stop {
+  display: flex;
+  flex-direction: column;
+}
+
+.stop-time {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.stop-city {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.stop-point {
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+}
+
+.sched-duration-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.125rem;
+  min-width: 70px;
+}
+
+.dur-text {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.dur-line {
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-border);
+  position: relative;
+}
+
+/* Price & Booking Column */
+.bus-action-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.375rem;
+}
+
+.bus-fare-price {
+  font-size: 1.375rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1;
+}
+
+.bus-avail-seats {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
+.bus-avail-seats.low-seats {
+  color: var(--color-danger);
+}
+
+.bus-departed-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+  padding: 0.25rem 0.5rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-danger-border);
+}
+
+/* Empty State */
+.empty-results-box {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+
+.empty-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+.empty-title { font-size: 1.125rem; font-weight: 800; color: var(--color-text-main); }
+.empty-desc { font-size: 0.875rem; color: var(--color-text-muted); margin-top: 0.25rem; }
+
+/* --------------------------------------------------------------------------
+   9. View 3: Realistic Bus Seating Layout (Seater & Sleeper)
+   -------------------------------------------------------------------------- */
+.bus-deck-info-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  gap: 1.5rem;
+}
+
+.deck-top-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.deck-bus-titles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.deck-bus-name {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.deck-bus-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.deck-top-right {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.deck-schedule {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.sched-point {
+  display: flex;
+  flex-direction: column;
+}
+
+.sched-time { font-size: 1rem; font-weight: 800; }
+.sched-place { font-size: 0.75rem; color: var(--color-text-muted); }
+.sched-arrow { color: var(--color-saffron); font-weight: bold; }
+
+.deck-price-tag {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.fare-sub { font-size: 0.6875rem; color: var(--color-text-muted); text-transform: uppercase; }
+.fare-num { font-size: 1.375rem; font-weight: 800; color: var(--color-saffron); }
+
+.seat-selection-grid {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.seat-layout-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.layout-card-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.card-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.max-seats-note {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.quota-rules-notice {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+}
+
+/* Legend */
+.seat-legend-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.5rem;
+}
+
+.legend-entry {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.swatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1.5px solid;
+}
+
+.swatch-available { background-color: var(--seat-avail-bg); border-color: var(--seat-avail-border); }
+.swatch-selected { background-color: var(--seat-sel-bg); border-color: var(--seat-sel-border); }
+.swatch-booked { background-color: var(--seat-book-bg); border-color: var(--seat-book-border); }
+.swatch-ladies { background-color: var(--color-ladies-bg); border-color: var(--color-ladies); }
+.swatch-senior { background-color: var(--color-senior-bg); border-color: var(--color-senior); }
+.swatch-divyang { background-color: var(--color-divyang-bg); border-color: var(--color-divyang); }
+
+/* Bus Chassis Container */
+.bus-frame-chassis {
+  background-color: var(--color-surface-subtle);
+  border: 2px solid var(--color-border);
+  border-radius: 24px 24px 12px 12px;
+  padding: 1.25rem;
+  max-width: 560px;
+  margin: 0 auto;
+  overflow-x: auto;
+}
+
+.bus-front-header {
+  background-color: var(--color-navy);
+  color: #ffffff;
+  border-radius: 18px 18px 4px 4px;
+  padding: 0.625rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.windshield-glass {
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  margin-bottom: 0.5rem;
+}
+
+.front-cabin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.door-marker { display: flex; align-items: center; gap: 0.375rem; color: #38bdf8; }
+.door-steps { font-weight: bold; }
+.driver-marker { display: flex; align-items: center; gap: 0.375rem; color: #fbbf24; }
+.steering-icon { font-size: 1rem; }
+
+.bus-rear-footer {
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  background-color: var(--color-border);
+  padding: 0.375rem;
+  border-radius: 4px;
+  margin-top: 1.25rem;
+}
+
+/* --------------------------------------------------------------------------
+   Seat Elements (Seater & Sleeper Layouts)
+   -------------------------------------------------------------------------- */
+.seater-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.seat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 36px 1fr 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.seat-aisle-spacer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.seat-item {
+  min-height: 54px;
+  background-color: var(--seat-avail-bg);
+  border: 1.5px solid var(--seat-avail-border);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.125rem;
+  padding: 0.25rem;
+  cursor: pointer;
+  transition: all 120ms ease;
+  position: relative;
+}
+
+.seat-item:hover:not(:disabled) {
+  border-color: var(--seat-avail-hover-border);
+  transform: translateY(-1px);
+}
+
+.seat-item.is-selected {
+  background-color: var(--seat-sel-bg);
+  border-color: var(--seat-sel-border);
+  color: var(--seat-sel-text);
+  box-shadow: 0 0 0 2px var(--color-saffron);
+}
+
+.seat-item.is-booked {
+  background-color: var(--seat-book-bg);
+  border-color: var(--seat-book-border);
+  color: var(--seat-book-text);
+  cursor: not-allowed;
+}
+
+/* Category Borders & Highlights */
+.seat-item.cat-ladies {
+  border-color: var(--color-ladies);
+  background-color: var(--color-ladies-bg);
+}
+.seat-item.cat-senior {
+  border-color: var(--color-senior);
+  background-color: var(--color-senior-bg);
+}
+.seat-item.cat-divyang {
+  border-color: var(--color-divyang);
+  background-color: var(--color-divyang-bg);
+}
+
+.seat-num-text {
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.seat-badge-text {
+  font-size: 0.5625rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+/* Sleeper Multi-Deck Tabs & Berth Design */
+.sleeper-decks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sleeper-deck-section {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+}
+
+.sleeper-deck-title {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+  margin-bottom: 0.625rem;
+  padding-bottom: 0.375rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.sleeper-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+}
+
+.sleeper-row {
+  display: grid;
+  grid-template-columns: 1fr 36px 1fr 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.berth-item {
+  min-height: 48px;
+  background-color: var(--seat-avail-bg);
+  border: 1.5px solid var(--seat-avail-border);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: all 120ms ease;
+}
+
+.berth-item:hover:not(:disabled) {
+  border-color: var(--seat-avail-hover-border);
+  transform: translateY(-1px);
+}
+
+.berth-item.is-selected {
+  background-color: var(--seat-sel-bg);
+  border-color: var(--seat-sel-border);
+  color: var(--seat-sel-text);
+  box-shadow: 0 0 0 2px var(--color-saffron);
+}
+
+.berth-item.is-booked {
+  background-color: var(--seat-book-bg);
+  border-color: var(--seat-book-border);
+  color: var(--seat-book-text);
+  cursor: not-allowed;
+}
+
+.berth-item.cat-ladies { border-color: var(--color-ladies); background-color: var(--color-ladies-bg); }
+.berth-item.cat-senior { border-color: var(--color-senior); background-color: var(--color-senior-bg); }
+.berth-item.cat-divyang { border-color: var(--color-divyang); background-color: var(--color-divyang-bg); }
+
+/* Selection Summary Sidebar */
+.selection-summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  position: sticky;
+  top: 5rem;
+}
+
+.selected-seats-box {
+  margin: 1rem 0;
+  padding: 0.75rem;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.cart-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.selected-pills-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: 0.5rem;
+}
+
+.seat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  background-color: var(--color-navy);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.seat-pill-remove {
+  font-size: 0.75rem;
+  color: #f87171;
+  cursor: pointer;
+}
+
+.no-selection-msg {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+}
+
+.price-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 1rem;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+.price-row.total-row {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  padding-top: 0.25rem;
+  border-top: 1px dashed var(--color-border);
+}
+
+.cart-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.cart-trust-note {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-align: center;
+  margin-top: 0.75rem;
+}
+
+/* --------------------------------------------------------------------------
+   10. View 4: Passenger Details Form View
+   -------------------------------------------------------------------------- */
+.section-top-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-title-wrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.view-main-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  line-height: 1.2;
+}
+
+.view-main-subtitle {
+  font-size: 0.8125rem;
+  color: var(--color-text-muted);
+  margin-top: 0.125rem;
+}
+
+.passengers-forms-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.passenger-entry-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+}
+
+.passenger-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 1rem;
+}
+
+.pass-seat-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.badge-seat-no {
+  font-size: 0.875rem;
+  font-weight: 800;
+  background-color: var(--color-navy);
+  color: #ffffff;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-sm);
+}
+
+.badge-seat-type {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.badge-quota {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  padding: 0.125rem 0.375rem;
+  border-radius: 2px;
+}
+
+.badge-quota.quota-ladies { background-color: var(--color-ladies-bg); color: var(--color-ladies); }
+.badge-quota.quota-senior { background-color: var(--color-senior-bg); color: var(--color-senior); }
+.badge-quota.quota-divyang { background-color: var(--color-divyang-bg); color: var(--color-divyang); }
+
+.passenger-fields-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr 1.5fr 2fr;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.quota-declaration-box {
+  margin-top: 0.875rem;
+  padding: 0.625rem 0.75rem;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--color-text-secondary);
+}
+
+.form-navigation-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. View 5: Booking Summary View
+   -------------------------------------------------------------------------- */
+.summary-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+}
+
+.summary-section {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.summary-section-heading {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.75rem;
+}
+
+.summary-info-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.summary-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.s-label { font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); }
+.s-val { font-size: 0.875rem; font-weight: 700; color: var(--color-text-main); margin-top: 0.125rem; }
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.summary-table, .ticket-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8125rem;
+}
+
+.summary-table th, .summary-table td,
+.ticket-table th, .ticket-table td {
+  padding: 0.625rem 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+}
+
+.summary-table th, .ticket-table th {
+  background-color: var(--color-surface-subtle);
+  font-weight: 700;
+  color: var(--color-text-secondary);
+}
+
+.payment-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1rem;
+}
+
+.payment-demo-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  background-color: var(--color-border);
+  color: var(--color-text-main);
+  padding: 0.125rem 0.375rem;
+  border-radius: 2px;
+}
+
+.payment-demo-text {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  max-width: 500px;
+  margin-top: 0.25rem;
+}
+
+.payment-amount-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.total-pay-label { font-size: 0.75rem; font-weight: 600; color: var(--color-text-muted); }
+.total-pay-val { font-size: 1.5rem; font-weight: 800; color: var(--color-saffron); }
+
+.summary-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   12. View 6: E-Ticket Card & Print Styling
+   -------------------------------------------------------------------------- */
+.ticket-actions-bar {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.ticket-status-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.success-icon { font-size: 1.5rem; }
+
+.ticket-action-btns {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* E-Ticket Card Layout */
+.e-ticket-card {
+  background-color: var(--color-surface);
+  border: 2px solid var(--color-navy);
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.ticket-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--color-navy);
+  margin-bottom: 1.25rem;
+}
+
+.ticket-title {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--color-navy);
+}
+
+[data-theme="dark"] .ticket-title {
+  color: var(--color-text-main);
+}
+
+.ticket-sub {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.ticket-pnr-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.pnr-title {
+  font-size: 0.625rem;
+  font-weight: 700;
+  color: var(--color-text-muted);
+  letter-spacing: 0.05em;
+}
+
+.pnr-code {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--color-saffron);
+}
+
+.ticket-status-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  padding: 0.125rem 0.5rem;
+  border-radius: 2px;
+  margin-top: 0.25rem;
+}
+
+.ticket-status-badge.status-confirmed {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border: 1px solid var(--color-success-border);
+}
+
+.ticket-status-badge.status-cancelled {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border: 1px solid var(--color-danger-border);
+}
+
+.ticket-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  padding: 0.75rem;
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 1.25rem;
+}
+
+.ticket-meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.t-label { font-size: 0.6875rem; font-weight: 600; color: var(--color-text-muted); }
+.t-val { font-size: 0.875rem; font-weight: 700; color: var(--color-text-main); }
+
+.ticket-route-block {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  padding: 1.25rem 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+  margin-bottom: 1.25rem;
+}
+
+.t-stop { display: flex; flex-direction: column; }
+.t-journey-path { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+.path-date { font-size: 0.75rem; font-weight: 700; color: var(--color-text-main); }
+.path-line { font-size: 0.625rem; color: var(--color-border); }
+.path-duration { font-size: 0.6875rem; color: var(--color-text-muted); }
+
+.ticket-block-title {
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.ticket-passengers-block {
+  margin-bottom: 1.25rem;
+}
+
+.ticket-footer-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.terms-title { font-size: 0.75rem; font-weight: 700; color: var(--color-text-main); }
+.terms-list { font-size: 0.6875rem; color: var(--color-text-muted); padding-left: 1rem; margin-top: 0.25rem; }
+
+.ticket-fare-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.fare-row { display: flex; gap: 1rem; font-size: 0.8125rem; font-weight: 600; }
+.fare-highlight { font-size: 1.25rem; font-weight: 800; color: var(--color-saffron); }
+.ticket-issued-at { font-size: 0.6875rem; color: var(--color-text-muted); margin-top: 0.25rem; }
+
+/* --------------------------------------------------------------------------
+   13. View 7: PNR Enquiry & Results Card
+   -------------------------------------------------------------------------- */
+.pnr-search-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.pnr-input-form {
+  margin-top: 1.25rem;
+}
+
+.pnr-input-group {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.pnr-text-input {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.625rem 1rem;
+}
+
+.pnr-result-container {
+  margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   14. View 8: My Bookings Section
+   -------------------------------------------------------------------------- */
+.my-bookings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-item-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.booking-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.b-pnr-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.b-pnr-lbl { font-size: 0.75rem; color: var(--color-text-muted); font-weight: 600; }
+.b-pnr-num { font-family: var(--font-mono); font-size: 1.125rem; font-weight: 800; color: var(--color-saffron); }
+
+.booking-item-body {
+  display: grid;
+  grid-template-columns: 1.5fr 1.5fr 1fr;
+  gap: 1rem;
+}
+
+.booking-item-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.b-fare-paid {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.b-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   15. View 9: Help & FAQ Section
+   -------------------------------------------------------------------------- */
+.help-header-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.faq-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.faq-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem;
+}
+
+.faq-question {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+  margin-bottom: 0.5rem;
+}
+
+.faq-answer {
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.faq-answer ul {
+  padding-left: 1.25rem;
+  margin-top: 0.375rem;
+}
+
+/* --------------------------------------------------------------------------
+   16. Modals
+   -------------------------------------------------------------------------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(7, 13, 24, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 100;
+}
+
+.modal-dialog {
+  width: 100%;
+  max-width: 460px;
+}
+
+.modal-dialog-sm { max-width: 380px; }
+
+.modal-content {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.modal-title {
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-text-main);
+}
+
+.modal-close-btn {
+  font-size: 1.125rem;
+  color: var(--color-text-muted);
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  padding: 1.25rem;
+}
+
+.cancel-summary-box {
+  background-color: var(--color-surface-subtle);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.75rem;
+  font-size: 0.8125rem;
+  margin: 0.75rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.cancel-warning-note {
+  font-size: 0.75rem;
+  color: var(--color-danger);
+  line-height: 1.4;
+}
+
+.modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  background-color: var(--color-surface-subtle);
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.form-group {
+  margin-bottom: 0.875rem;
+}
+
+.profile-tip {
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   17. Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background-color: var(--color-navy);
+  color: #94a3b8;
+  border-top: 1px solid var(--color-navy-border);
+  padding: 1.25rem 0;
+  font-size: 0.75rem;
+  margin-top: auto;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-weight: 800;
+  color: #ffffff;
+  margin-right: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   18. Responsive Breakdown (Tablets & Mobile)
+   -------------------------------------------------------------------------- */
+@media (max-width: 900px) {
+  .search-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .swap-action-col {
+    height: 32px;
+  }
+
+  .search-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .seat-selection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .selection-summary-card {
+    position: static;
+  }
+
+  .bus-card {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .bus-action-col {
+    align-items: flex-start;
+  }
+
+  .passenger-fields-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-info-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ticket-meta-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ticket-footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .booking-item-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .header-container {
+    flex-wrap: wrap;
+  }
+
+  .nav-menu {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .deck-top-right {
+    display: none;
+  }
+
+  .ticket-actions-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .ticket-action-btns {
+    flex-direction: column;
+  }
+
+  .passenger-fields-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   19. Dedicated Print Stylesheet (@media print)
+   -------------------------------------------------------------------------- */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .site-header,
+  .platform-disclaimer,
+  .site-footer,
+  .ticket-actions-bar,
+  .no-print,
+  .btn,
+  .site-alert {
+    display: none !important;
+  }
+
+  .main-body {
+    padding: 0 !important;
+  }
+
+  .container, .max-w-container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .e-ticket-card {
+    border: 2px solid #000000 !important;
+    box-shadow: none !important;
+    padding: 1.5rem !important;
+    background-color: #ffffff !important;
+  }
+
+  .ticket-header {
+    border-bottom: 2px solid #000000 !important;
+  }
+
+  .ticket-title {
+    color: #000000 !important;
+  }
+
+  .pnr-code {
+    color: #000000 !important;
+  }
+
+  .ticket-meta-grid {
+    background-color: #f8fafc !important;
+    border: 1px solid #000000 !important;
+  }
+
+  .summary-table th, .ticket-table th {
+    background-color: #f1f5f9 !important;
+    color: #000000 !important;
+  }
+
+  .ticket-status-badge {
+    border: 1px solid #000000 !important;
+    color: #000000 !important;
+  }
+}
+
+/* ==========================================================================
+   20. Ivory Intro Animation & Vande Mataram Audio Overlay Styles
+   ========================================================================== */
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: #FAF9F6; /* Ivory Intro Background */
+  color: #0B1A30;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.7s ease;
+}
+
+.intro-overlay.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Flowing Tricolour Ribbon */
+.tricolour-ribbon {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.ribbon-top {
+  border-bottom: 1px solid rgba(11, 26, 48, 0.08);
+}
+
+.ribbon-bottom {
+  border-top: 1px solid rgba(11, 26, 48, 0.08);
+}
+
+.ribbon-band {
+  height: 5px;
+  width: 100%;
+  display: block;
+}
+
+.band-saffron {
+  background: linear-gradient(90deg, #FF9933 0%, #FF671F 50%, #FF9933 100%);
+  background-size: 200% 100%;
+  animation: ribbonShimmer 4s ease infinite;
+}
+
+.band-white {
+  background: #FFFFFF;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.04), inset 0 -1px 1px rgba(0, 0, 0, 0.04);
+}
+
+.band-green {
+  background: linear-gradient(90deg, #138808 0%, #046A38 50%, #138808 100%);
+  background-size: 200% 100%;
+  animation: ribbonShimmer 4s ease infinite reverse;
+}
+
+@keyframes ribbonShimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Intro Container */
+.intro-container {
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+  padding: 1.5rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Rotating 24-Spoke Wheel (Ashoka Chakra) */
+.chakra-wrapper {
+  margin-bottom: 1rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 128, 0.15));
+}
+
+.chakra-svg {
+  animation: spinWheel 12s linear infinite;
+  transform-origin: center center;
+}
+
+@keyframes spinWheel {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Bilingual Title */
+.intro-titles {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  line-height: 1.1;
+  margin-bottom: 0.375rem;
+}
+
+.intro-title-en {
+  font-size: clamp(1.625rem, 4.5vw, 2.25rem);
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #0B1A30;
+  margin: 0;
+}
+
+.intro-title-sep {
+  color: #D9531E;
+  font-weight: 300;
+  font-size: 1.5rem;
+}
+
+.intro-title-hi {
+  font-size: clamp(1.375rem, 4vw, 2rem);
+  font-weight: 800;
+  color: #D9531E;
+  margin: 0;
+}
+
+.intro-tagline {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #162A4A;
+  margin: 0.25rem 0 0.125rem;
+}
+
+.intro-subtag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748B;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+/* Animated Highway & Bus Stage */
+.highway-stage {
+  width: 100%;
+  max-width: 480px;
+  height: 120px;
+  margin: 1.25rem auto 1rem;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(11, 26, 48, 0.08);
+  border: 1.5px solid #E2E8F0;
+  background: #E2E8F0;
+}
+
+.sky-backdrop {
+  height: 55px;
+  background: linear-gradient(180deg, #BAE6FD 0%, #E0F2FE 100%);
+  position: relative;
+}
+
+.distant-hills {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: radial-gradient(ellipse at 50% 100%, #94A3B8 0%, rgba(148, 163, 184, 0.2) 70%, transparent 100%);
+}
+
+.highway-road {
+  height: 65px;
+  background-color: #1E293B;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.highway-divider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background-color: #CBD5E1;
+}
+
+.highway-lane-line {
+  width: 100%;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    #FDE047 0px,
+    #FDE047 24px,
+    transparent 24px,
+    transparent 44px
+  );
+  background-size: 44px 3px;
+  animation: moveHighwayLanes 0.8s linear infinite;
+}
+
+@keyframes moveHighwayLanes {
+  0% { background-position: 44px 0; }
+  100% { background-position: 0 0; }
+}
+
+.animated-bus {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: busVibration 0.5s ease-in-out infinite alternate;
+  z-index: 2;
+}
+
+@keyframes busVibration {
+  0% { transform: translateX(-50%) translateY(0); }
+  100% { transform: translateX(-50%) translateY(-2px); }
+}
+
+.bus-headlight-beam {
+  position: absolute;
+  right: -55px;
+  bottom: 12px;
+  width: 65px;
+  height: 30px;
+  background: linear-gradient(90deg, rgba(254, 240, 138, 0.6) 0%, rgba(254, 240, 138, 0) 100%);
+  clip-path: polygon(0 35%, 100% 0, 100% 100%, 0 65%);
+  pointer-events: none;
+}
+
+/* Smooth 0–100% Tricolour Progress Bar */
+.intro-progress-wrap {
+  width: 100%;
+  max-width: 480px;
+  margin: 0.75rem auto 1.25rem;
+}
+
+.intro-progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: #E2E8F0;
+  border-radius: var(--radius-full);
+  border: 1px solid #CBD5E1;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.intro-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #FF9933 0%, #FFFFFF 50%, #138808 100%);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 8px rgba(217, 83, 30, 0.4);
+  transition: width 0.12s linear;
+}
+
+.intro-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.375rem;
+  font-size: 0.75rem;
+}
+
+.intro-percent-text {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  color: #0B1A30;
+  font-size: 0.875rem;
+}
+
+.intro-status-text {
+  color: #64748B;
+  font-weight: 500;
+}
+
+/* Audio Fallback & Controls */
+.intro-action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.intro-action-btn {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.btn-audio {
+  background-color: #0B1A30;
+  color: #FFFFFF;
+  border: 1.5px solid #0B1A30;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.btn-audio:hover {
+  background-color: #162A4A;
+  border-color: #162A4A;
+}
+
+.btn-audio.is-playing {
+  background-color: #15803D;
+  border-color: #15803D;
+}
+
+.btn-skip {
+  background-color: transparent;
+  color: #0B1A30;
+  border: 1.5px solid #CBD5E1;
+}
+
+.btn-skip:hover {
+  background-color: #E2E8F0;
+  border-color: #94A3B8;
+}
+
+/* Replay Button in Header */
+.replay-intro-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.375rem 0.625rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.replay-intro-btn:hover {
+  background-color: var(--color-saffron);
+  border-color: var(--color-saffron);
+}
+
+.replay-icon {
+  font-size: 0.9375rem;
+  line-height: 1;
+}
+
